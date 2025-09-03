@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tax Invoice</title>
+  <style>
+  .payment-section {
+    display: flex;
+    justify-content: space-between;
+    border-right: 1px solid black;
+    font-size: 14px;
+    width: 60%;
+  }
+
+  .bank-details, .qr-section, .signature-section {
+    flex: 1;
+    padding: 10px;
+    border-right: 1px solid black;
+    display: flex;
+    justify-content: start;
+    height: 150px;
+    width: 200px;
+    text-align: left;
+
+  }
+  .bank-details{
+    width: 220px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .qr-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 60px;
+  }
+
+  .bank-details:last-child,
+  .qr-section:last-child,
+  .signature-section:last-child {
+    border-right: none;
+  }
+
+  .qr-section img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+
+  .signature-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .signature-section img {
+    width: 100px;
+    height: auto;
+  }
+
+  .signature-name {
+    font-weight: bold;
+    margin-top: 5px;
+  }
+
+  .signature-role {
+    font-size: 12px;
+    color: #333;
+  }
+  .display{
+    display: flex;
+    flex-direction: column;
+  }
+  .bank-qr{
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black;
+    border-top: none;
+  }
+</style>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 20px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #0d47a1;
+      border: 1px solid black;
+      border-bottom: none;
+    }
+
+    .invoice-container {
+      border: 1px solid black;
+      width: 100%;
+      margin: auto;
+      border-bottom: none;
+    }
+
+    .top-wrapper {
+      display: flex;
+    }
+
+    .top-section-left {
+      flex: 1;
+      border-right: 1px solid black;
+    }
+
+    .top-section-right {
+      flex: 1;
+    }
+
+    .left-box {
+      display: flex;
+      padding: 10px;
+      border-bottom: 1px solid black;
+    }
+
+    .left-box img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border: 1px solid black;
+    }
+
+    .left-text {
+      font-size: 12px;
+      margin-left: 10px;
+    }
+
+    .right-boxes {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .info-box {
+      flex: 1 1 50%;
+      padding: 8px;
+      font-size: 14px;
+      border-bottom: 1px solid black;
+    }
+
+    .info-box:nth-child(odd) {
+      border-right: 1px solid black;
+    }
+
+    .bottom-left {
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    /* Remove all double borders */
+    .top-section-left,
+    .top-section-right,
+    .left-box,
+    .right-boxes,
+    .info-box,
+    .bottom-left {
+      border-top: none;
+      border-left: none;
+    }
+  </style>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-size: 0.9rem;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .total-item {
+      width: 100%-2px;
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-bottom: 1px solid black;
+    }
+
+    #total {
+      border-top: 1px solid black;
+      border-bottom: none;
+    }
+
+    .invoice-header {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000;
+    }
+
+    .invoice-header td,
+    .invoice-header th {
+      border: 1px solid #000;
+      padding: 4px;
+      vertical-align: top;
+    }
+
+    .title-row {
+      background-color: #f5f5f5;
+      position: relative;
+    }
+
+    .title-row th {
+      text-align: center;
+      font-size: 18px;
+      color: #0d47a1;
+    }
+
+    .right-label {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .left-info img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .invoice-data {
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .tax {
+      padding-right: 5px;
+      height: auto;
+      width: 100%-2px;
+      display: flex;
+      justify-content: right;
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .total-section {
+      height: 100%;
+      width: 150px;
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+
+    .bottom-box {
+      height: 200px;
+      width: 100%-2px;
+      border: 1px solid black;
+      border-top: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="title">TAX INVOICE</div>
+
+  <div class="invoice-container">
+    <div class="top-wrapper">
+      <!-- Left Section -->
+      <div class="top-section-left">
+        <div class="left-box">
+          <img src="c:\Users\sadik\OneDrive\Documents\Downloads\OneDrive\Pictures\Screenshots\logo.jpg" alt="Logo">
+          <div class="left-text">
+            <strong>BAPPA TELECOM</strong><br>
+            <b>GSTIN: 19EUTPS9221N1ZE</b><br>
+            KULI CHOWRASTA BUSTAND (DAKBANGAL R-OAD),<br>
+            PO KULI KANDI MURSHIDABAD WEST BENGAL<br>
+            Murshidabad, WEST BENGAL, 742132<br>
+            Mobile: +91 9732099099<br>
+            Email: bappatelecom.kuli2@gmail.com
+          </div>
+        </div>
+        <div class="bottom-left">
+          <strong>Customer Details</strong><br>
+          <b>UNITED TELELINKS (BANGALORE) LIMITED<br>
+            UNITED TELELINKS (BANGALORE) LTD.<br>
+            GSTIN: 19AAACU9101H1ZL<br>
+            Billing Address:<br></b>
+          A AND B 61, 2ND FLOOR<br>
+          PRATAPADITYA ROAD, KOLKATA<br>
+          Kolkata, WEST BENGAL, 700026<br>
+          Ph: 9831811177<br>
+          kolkata@utlinks.com
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="top-section-right">
+        <div class="right-boxes">
+          <div class="info-box">
+            <strong>Invoice No:</strong><br>
+            INV-001
+          </div>
+          <div class="info-box">
+            <strong>Date:</strong><br>
+            22-May-2025
+          </div>
+          <div class="info-box">
+            <strong>Due Date:</strong><br>
+            29-May-2025
+          </div>
+          <div class="info-box">
+            <strong>Place of Supply:</strong><br>
+            West Bengal
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="invoice-header">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th>HSN/SAC</th>
+        <th>Rate/Item</th>
+        <th>Qty</th>
+        <th>Taxable Value</th>
+        <th>Tax Amount</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody style="height: 230px;">
+      <tr>
+        <td>1</td>
+        <td>KARBON - K444R (DARK BLUE) - 357168940233229</td>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>1</td>
+        <td>783.90</td>
+        <td>141.10 (18%)</td>
+        <td>925.00</td>
+      </tr>
+      <!-- <tr>
+        <td>2</td>
+        <td>KARBON - K444R (DARK BLUE) - 357168940233229</td>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>1</td>
+        <td>783.90</td>
+        <td>141.10 (18%)</td>
+        <td>925.00</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>KARBON - K444R (DARK BLUE) - 357168940233229</td>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>1</td>
+        <td>783.90</td>
+        <td>141.10 (18%)</td>
+        <td>925.00</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>KARBON - K444R (DARK BLUE) - 357168940233229</td>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>1</td>
+        <td>783.90</td>
+        <td>141.10 (18%)</td>
+        <td>925.00</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>KARBON - K444R (DARK BLUE) - 357168940233229</td>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>1</td>
+        <td>783.90</td>
+        <td>141.10 (18%)</td>
+        <td>925.00</td>
+      </tr> -->
+    </tbody>
+  </table>
+  <p class="total-item">Total items / Qty : 1 / 1</p>
+
+  <div class="tax">
+    <div class="total-section">
+      <p>Taxable Amount</p>
+      <p>CGST 9.0%</p>
+      <p>SGST 9.0%</p>
+    </div>
+    <div class="total-section">
+      <p>₹783.90</p>
+      <p>₹70.55</p>
+      <p>₹70.55</p>
+      <!-- <p><strong>TOTAL: ₹925.00</strong></p> -->
+    </div>
+  </div>
+  <div class="total-item tax" id="total">
+    <div class="total-section">
+      <strong>Total</strong>
+    </div>
+    <div class="total-section">
+      <strong>₹925.00</strong>
+    </div>
+  </div>
+
+  <table class="invoice-header">
+    <thead>
+      <tr>
+        <th>HSN/SAC</th>
+        <th>Taxable Value</th>
+        <th colspan="2">Central Tax</th>
+        <th colspan="2">State/UT Tax</th>
+        <th>Total Tax Amount</th>
+      </tr>
+      <tr>
+        <th></th>
+        <th></th>
+        <th>Rate</th>
+        <th>Amount</th>
+        <th>Rate</th>
+        <th>Amount</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>85171400</td>
+        <td>783.90</td>
+        <td>9%</td>
+        <td>70.55</td>
+        <td>9%</td>
+        <td>70.55</td>
+        <td>141.10</td>
+      </tr>
+      <tr>
+        <td><strong>TOTAL</strong></td>
+        <td>783.90</td>
+        <td></td>
+        <td>70.55</td>
+        <td></td>
+        <td>70.55</td>
+        <td>141.10</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="total-item tax">
+    <div class="total-section">
+      <strong>Amount Payable:</strong>
+    </div>
+    <div class="total-section">
+      <strong>₹925.00</strong>
+    </div>
+  </div>
+  <div class="bank-qr">
+    <div class="payment-section">
+      <div class="display">
+        <strong style="padding: 5px;">Bank Details:</strong><br>
+        <div class="bank-details">
+          <div class="bank-name">
+            <p>Bank:</p>
+            <p>Account:</p>
+            <p>IFSC Code:</p>
+            <p>Branch:</p>
+          </div>
+          <div class="bank-value">
+            <b>State Bank of India</b></p>
+            <p><b>42319473088</b></p>
+            <p><b>SBIN0013985</b></p>
+            <p><b>KULI</b></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <strong>Pay using UPI:</strong><br>
+        <img src="c:\Users\sadik\OneDrive\Documents\Downloads\OneDrive\Pictures\Screenshots\qr-code.png" alt="QR Code">
+      </div>
+    </div>
+
+    <div class="signature-section">
+      <div><strong>For BAPPA TELECOM</strong></div>
+      <img src="signature.jpg" alt="Signature">
+      <div class="signature-name">Rahul Sk</div>
+      <div class="signature-role">Authorized Signatory</div>
+    </div>
+  </div>
+
+</body>
+
+</html>
